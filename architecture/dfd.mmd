@@ -1,0 +1,33 @@
+flowchart LR
+    Clinician["Clinician browser"]
+    Patient["Patient browser"]
+    External["External laptop"]
+
+    subgraph DMZ["DMZ / Trust Boundary 1"]
+        LB["TLS 1.3 Load Balancer"]
+        WAF["WAF"]
+    end
+
+    subgraph AppZone["Application Zone / Trust Boundary 2"]
+        Auth["Login and MFA API"]
+        Profile["GET /api/record/:id"]
+        Update["Clinical record update API"]
+    end
+
+    subgraph DataZone["Data Zone / Trust Boundary 3"]
+        Creds[("users credential store")]
+        Records[("patient_records AES-GCM")]
+        Audit[("signed audit log")]
+    end
+
+    Clinician -->|F1 User Login| LB
+    Patient -->|F1 User Login| LB
+    External -. blocked access .-> Records
+    LB --> WAF --> Auth
+    Auth -->|Argon2id verify| Creds
+    Clinician -->|F2 View Record| LB
+    Patient -->|F2 View Record| LB
+    LB --> Profile --> Records
+    Clinician -->|F3 Update Profile / Record| LB
+    LB --> Update --> Records
+    Update -->|ECDSA signature| Audit

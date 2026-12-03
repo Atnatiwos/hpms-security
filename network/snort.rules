@@ -1,0 +1,3 @@
+alert tcp any any -> 10.30.30.0/24 5432 (msg:"EXTERNAL SQL ATTEMPT TO HPMS DB"; flags:S; sid:100001; rev:1;)
+alert tcp any any -> 10.20.20.0/24 8443 (msg:"POSSIBLE HPMS API SCANNER"; detection_filter:type both,track by_src,count 30,seconds 60; sid:100002; rev:1;)
+alert http any any -> 10.10.10.0/24 any (msg:"SQL INJECTION USER-AGENT/PAYLOAD"; pcre:"/union.{1,20}select/i"; sid:100003; rev:1;)
