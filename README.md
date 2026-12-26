@@ -8,23 +8,33 @@ This repository contains a cohesive implementation of the hospital patient manag
 - `network/`: Zone topology, firewall/WAF/IDS rules, and CI/CD security pipeline
 - `report/`: Report source and generated PDF
 
-## Quick demo
+## Presentation demo
+
+For a complete setup, run-order, talking points, expected output, API testing,
+troubleshooting, and presentation checklist, see
+[DEMO_PRESENTATION.md](DEMO_PRESENTATION.md).
+
+Quick start from the repository root on Windows:
 
 ```powershell
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe crypto\demo.py
-.\.venv\Scripts\python.exe -m auth.demo
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+
+# Cryptography demonstration
+python crypto\demo.py
+
+# Desktop patient-portal security walkthrough
+python -m auth.demo
+
+# Flask API demonstration
+python -m auth.app
 ```
 
-Run authentication commands from the repository root with `-m auth.demo`. Running
-`python auth\demo.py` directly does not add the repository root to Python's import
-path, so imports such as `crypto.password_hash` will fail.
-
-To start the demo API:
-
-```powershell
-.\.venv\Scripts\python.exe -m auth.app
-```
+Always run authentication commands from the repository root. Running
+`python auth\demo.py` directly can fail because the repository root is not added
+to Python's import path.
 
 ## DFD continuity
 
